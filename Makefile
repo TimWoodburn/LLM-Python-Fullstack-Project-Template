@@ -13,6 +13,9 @@ test:
 	docker compose --profile test run --rm tester
 	docker compose --profile dev run --rm frontend npm run test
 
+e2e: ## Run end-to-end tests
+	docker compose --profile e2e up --abort-on-container-exit --exit-code-from playwright
+
 quality:
 	docker compose --profile quality run --rm quality
 

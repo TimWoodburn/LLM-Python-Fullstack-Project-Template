@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.0.0 | Last Updated: 2026-03-08*
+> *Version: 1.1.0 | Last Updated: 2026-03-08*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -100,6 +100,12 @@ This template is a strict, generic baseline. If your implementation requires hea
     The baseline Mypy configuration is exceptionally strict. If you introduce `Pydantic` (e.g., via FastAPI), Mypy will throw extensive errors (`Class cannot subclass "BaseModel"`). You **must** install `pydantic` in the tester environment and explicitly configure `[tool.pydantic-mypy]` and `[tool.mypy.plugins]` in a `pyproject.toml` file. Do not litter business logic with `# type: ignore` overrides simply to pass the gate.
 *   **Framework Primitives**: 
     Do not assume the baseline template provides web-server primitives. If you build a web API that handles file uploads or forms, you must explicitly include standard libraries like `python-multipart` to the core requirements.
+
+*   **v1.1.0 "Hardening" Lessons**:
+    1. **ESM Interface Imports**: In TypeScript/Vite, always use `import type { ... }` when importing interfaces or types. Failure to do so causes runtime `SyntaxError` due to missing exports in the transpiled ESM bundle.
+    2. **The URL Trap (Split-Horizon)**: When generating public links (e.g., S3/MinIO Presigned URLs), do not use internal service names (e.g., `http://minio:9000`). These break in the browser. Use the `MINIO_PUBLIC_ENDPOINT` or `PUBLIC_URL` environment variables instead.
+    3. **Async Traceability**: When shifting work to a background task (e.g., `FastAPI.BackgroundTasks`), always pass the `X-Request-ID` into the worker. Log the completion event with the same ID to maintain a unified trace from the frontend to the async result.
+    4. **Async Testing**: Use `pytest.mark.asyncio` for all asynchronous backend tests. The template includes `pytest-asyncio` in the `test` extras by default.
 
 ---
 

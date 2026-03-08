@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Coding Standards
-> *Version: 1.0.0 | Last Updated: 2026-03-08*
+> *Version: 1.1.0 | Last Updated: 2026-03-08*
 
 # LLM-Python-Fullstack-Project-Template Coding Standards
 

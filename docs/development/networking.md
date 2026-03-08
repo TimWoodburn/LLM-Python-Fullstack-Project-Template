@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Networking
-> *Version: 1.0.0 | Last Updated: 2026-03-08*
+> *Version: 1.1.0 | Last Updated: 2026-03-08*
 
 # Container Networking & Service Discovery
 
@@ -59,6 +59,28 @@ services:
     environment:
       - DATABASE_URL=mongodb://db:27017
 ```
+
+## 4. NAS & Remote Deployment (The "Split-Horizon" Challenge)
+
+When deploying this template to a remote network device (e.g., a NAS or Raspberry Pi), you will encounter a **Split-Horizon** connectivity issue:
+
+1.  **Browser**: Sees the NAS at `192.168.1.50`.
+2.  **Container**: Sees MinIO at `minio:9000` (Internal Docker network).
+
+If the backend generates a pre-signed URL for `http://minio:9000`, your browser will fail to resolve it.
+
+### The Solution: Public Endpoints
+Update your `.env` on the NAS with the following mapping:
+```bash
+# Internal communication (stays as is)
+MINIO_ENDPOINT=minio:9000
+
+# External/Browser communication (Update to NAS IP)
+PUBLIC_URL=192.168.1.50
+MINIO_PUBLIC_ENDPOINT=192.168.1.50:9000
+```
+
+The application logic must prioritize these **Public Endpoints** when generating links meant for the browser, while continuing to use **Docker Service Names** for backend-to-backend API calls.
 
 ---
 [Back to Development Index](README.md) | [Back to Documentation Index](../../README.md)
