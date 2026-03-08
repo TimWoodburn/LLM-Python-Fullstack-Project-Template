@@ -37,7 +37,7 @@ def fail_msg(msg: str) -> None:
 
 
 def run_cmd_capture(cmd: list[str], cwd: str = "/app") -> subprocess.CompletedProcess:
-    """Run a shell command, capture stdout/stderr, and return the process result."""
+    """Run a shell command, capture combined stdout/stderr, and return the process result."""
     return subprocess.run(cmd, capture_output=True, cwd=cwd, text=True)
 
 
@@ -86,32 +86,35 @@ def main() -> None:  # noqa: C901
 
     # ── A. Ruff ──────────────────────────────────────────────────────────────────
     separator("A. Lint & Format (ruff)")
-    res_ruff = run_cmd_capture(["ruff", "check", "/app", "--output-format=concise", "--no-cache"])
+    res_ruff = run_cmd_capture(["ruff", "check", ".", "--output-format=concise", "--no-cache"], cwd="/app")
+    combined_ruff = res_ruff.stdout + res_ruff.stderr
     with open(f"{OUTPUT_DIR}/ruff_report.txt", "w", encoding="utf-8") as f:
-        f.write(res_ruff.stdout)
-    if "All checks passed!" in res_ruff.stdout:
+        f.write(combined_ruff)
+    if res_ruff.returncode == 0:
         pass_msg("ruff")
     else:
-        print(res_ruff.stdout)
+        print(combined_ruff)
         fail_msg(f"ruff — see {OUTPUT_DIR}/ruff_report.txt")
         failed = True
 
     # ── B. Mypy ──────────────────────────────────────────────────────────────────
     separator("B. Type Check (mypy)")
-    res_mypy = run_cmd_capture(["mypy", "/app/app", "--ignore-missing-imports"])
+    # Path is relative to the mount /app. In this template, source is in backend/app.
+    res_mypy = run_cmd_capture(["mypy", "backend/app", "--ignore-missing-imports", "--cache-dir=/tmp/.mypy_cache"], cwd="/app")
+    combined_mypy = res_mypy.stdout + res_mypy.stderr
     with open(f"{OUTPUT_DIR}/mypy_report.txt", "w", encoding="utf-8") as f:
-        f.write(res_mypy.stdout)
-    if "Success:" in res_mypy.stdout:
+        f.write(combined_mypy)
+    if res_mypy.returncode == 0:
         pass_msg("mypy")
     else:
-        print(res_mypy.stdout)
+        print(combined_mypy)
         fail_msg(f"mypy — see {OUTPUT_DIR}/mypy_report.txt")
         failed = True
 
     # ── C. Bandit ────────────────────────────────────────────────────────────────
     separator("C. Security Scan — Source (bandit)")
     # Bandit exits with 1 on finding issues, 0 on success.
-    res_bandit = run_cmd_capture(["bandit", "-r", "/app/app", "-f", "json", "-q"])
+    res_bandit = run_cmd_capture(["bandit", "-r", "backend/app", "-f", "json", "-q"], cwd="/app")
     j_bandit = extract_json_from_output(res_bandit.stdout)
     if j_bandit is not None:
         write_json(j_bandit, f"{OUTPUT_DIR}/bandit_report.json")
@@ -125,7 +128,7 @@ def main() -> None:  # noqa: C901
 
     # ── D. Radon ─────────────────────────────────────────────────────────────────
     separator("D. Complexity (radon)")
-    res_radon = run_cmd_capture(["radon", "cc", "/app/app", "-a", "-nb"])
+    res_radon = run_cmd_capture(["radon", "cc", "backend/app", "-a", "-nb"], cwd="/app")
     with open(f"{OUTPUT_DIR}/radon_report.txt", "w", encoding="utf-8") as f:
         f.write(res_radon.stdout)
     # Radon is advisory
@@ -133,7 +136,7 @@ def main() -> None:  # noqa: C901
 
     # ── E. Vulture ───────────────────────────────────────────────────────────────
     separator("E. Dead Code (vulture)")
-    res_vulture = run_cmd_capture(["vulture", "/app/app"])
+    res_vulture = run_cmd_capture(["vulture", "backend/app"], cwd="/app")
     with open(f"{OUTPUT_DIR}/vulture_report.txt", "w", encoding="utf-8") as f:
         f.write(res_vulture.stdout)
     # Vulture is advisory

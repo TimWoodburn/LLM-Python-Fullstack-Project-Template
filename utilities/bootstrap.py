@@ -1,14 +1,14 @@
-import sys
 from pathlib import Path
+
 
 def main():
     project_root = Path(__file__).parent.parent
     # Get the name of the directory the project is in
     project_name = project_root.name
     
-    print(f"==========================================")
+    print("==========================================")
     print(f"   Bootstrapping Project: {project_name}")
-    print(f"==========================================")
+    print("==========================================")
     
     # Files to process for placeholder replacement
     files_to_process = [
@@ -38,7 +38,7 @@ def main():
             print(f"  ❌ Error processing {file_path}: {e}")
             
     if count > 0:
-        print(f"------------------------------------------")
+        print("------------------------------------------")
         print(f"Successfully initialized {count} files.")
     else:
         print("No placeholders found. Project already initialized.")

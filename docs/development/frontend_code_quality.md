@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Frontend Code Quality
-> *Version: 1.2.0 | Last Updated: 2026-03-08*
+> *Version: 1.3.0 | Last Updated: 2026-03-08*
 
 # Frontend Code Quality
 
@@ -193,6 +193,20 @@ npm run type-check # Full TypeScript strict check across all files
 ```
 
 This means **every committed file is automatically formatted and linted** on systems where npm is in PATH — on Windows, run the Docker checks above manually before each commit.
+
+---
+
+## 8. Troubleshooting
+
+### Vite Stale Cache / SyntaxError
+
+In volume-mounted container environments, Vite's internal cache can become stale after major type refactors (e.g., changing a `.ts` interface used in a `.tsx` component). This can lead to inexplicable `SyntaxError: Unexpected token` errors or components not updating.
+
+**Solution**: Force Vite to purge its cache by adding the `--force` flag:
+```bash
+docker compose --profile dev run --rm frontend npm run dev -- --force
+```
+Alternatively, restart the stack with `make down && make up`.
 
 ---
 

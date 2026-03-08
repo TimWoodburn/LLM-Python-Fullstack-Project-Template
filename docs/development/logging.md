@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Logging Strategy
-> *Version: 1.2.0 | Last Updated: 2026-03-08*
+> *Version: 1.3.0 | Last Updated: 2026-03-08*
 
 # Logging Strategy
 
