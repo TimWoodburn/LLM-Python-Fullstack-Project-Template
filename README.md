@@ -13,8 +13,9 @@ No host installs are required beyond Docker.
 
 1. **Initialize Environment**
    ```bash
-   cp .env.example .env
+   make setup
    ```
+   *Note: If you have an existing `.env`, ensure it is synced with `.env.example` to avoid breaking the networking proxy.*
 
 2. **Start the Stack**
    ```bash

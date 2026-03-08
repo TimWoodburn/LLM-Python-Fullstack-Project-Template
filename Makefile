@@ -1,7 +1,11 @@
 .PHONY: setup up down test quality clean
 
-setup:
-	@if [ ! -f .env ]; then cp .env.example .env && echo ".env created"; else echo ".env already exists"; fi
+setup: ## Initialize environment (run this when .env.example changes)
+	@if [ ! -f .env ]; then \
+		cp .env.example .env && echo "✅ .env created from .env.example"; \
+	else \
+		echo "⚠️  .env already exists. Manually ensure it matches .env.example to avoid networking traps."; \
+	fi
 
 up:
 	docker compose --profile dev up --build -d

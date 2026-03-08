@@ -40,6 +40,7 @@ Whenever you ask an LLM to generate new code, reference this document to ensure 
 ## 5. Idempotency & Safety
 *   **Preserve Structure**: When regenerating a file, preserve existing structure unless explicitly instructed to refactor. Never delete or rename files unless explicitly instructed.
 *   **Secrets**: All secrets must be read from environment variables. Never embed API keys, tokens, or passwords in generated code. Always provide automated `.env.example` files when generating new services.
+*   **Environment Sync**: When adding new environment variables to `.env.example`, you **must** explicitly instruct the user to run `make setup` and manually sync their local `.env` file. Failure to do so is a primary cause of deployment friction.
 
 ## 6. Canonical Repository Structure
 Unless instructed otherwise, default to the following canonical layout for generated projects:
