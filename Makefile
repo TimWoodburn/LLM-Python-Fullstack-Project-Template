@@ -1,6 +1,7 @@
 .PHONY: setup up down test quality clean
 
 setup: ## Initialize environment (run this when .env.example changes)
+	@python utilities/bootstrap.py
 	@if [ ! -f .env ]; then \
 		cp .env.example .env && echo "✅ .env created from .env.example"; \
 	else \

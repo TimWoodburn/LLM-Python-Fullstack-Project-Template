@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.1.0 | Last Updated: 2026-03-08*
+> *Version: 1.2.0 | Last Updated: 2026-03-08*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -102,7 +102,13 @@ This template is a strict, generic baseline. If your implementation requires hea
 *   **Framework Primitives**: 
     Do not assume the baseline template provides web-server primitives. If you build a web API that handles file uploads or forms, you must explicitly include standard libraries like `python-multipart` to the core requirements.
 
-*   **v1.1.0 "Hardening" Lessons**:
+*   **Execution Boundary (Strict)**: 
+    The Host Shell is exclusively for container orchestration (`make`, `docker`). Do not run language-specific runtimes (`python`, `npm`, `pip`, `pytest`) directly on the host. All code execution and validation must occur within the appropriate Docker profile (`quality`, `tester`, `e2e`).
+
+*   **Config Maturity**: 
+    Do not use ad-hoc `os.getenv` checks spread across the codebase. Use a centralized Pydantic `BaseSettings` class (e.g., `app/core/config.py`) to validate and type-cast environment variables at startup.
+
+*   **v1.1.0/v1.2.0 "Hardening" Lessons**:
     1. **ESM Interface Imports**: In TypeScript/Vite, always use `import type { ... }` when importing interfaces or types. Failure to do so causes runtime `SyntaxError` due to missing exports in the transpiled ESM bundle.
     2. **The URL Trap (Split-Horizon)**: When generating public links (e.g., S3/MinIO Presigned URLs), do not use internal service names (e.g., `http://minio:9000`). These break in the browser. Use the `MINIO_PUBLIC_ENDPOINT` or `PUBLIC_URL` environment variables instead.
     3. **Async Traceability**: When shifting work to a background task (e.g., `FastAPI.BackgroundTasks`), always pass the `X-Request-ID` into the worker. Log the completion event with the same ID to maintain a unified trace from the frontend to the async result.

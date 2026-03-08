@@ -1,9 +1,8 @@
 import json
-import os
-
 import boto3
 from botocore.exceptions import ClientError
 
+from app.core.config import settings
 from app.logging import get_logger
 from app.models.item import Item
 
@@ -11,16 +10,16 @@ log = get_logger(__name__)
 
 class MinioClient:
     def __init__(self) -> None:
-        self.endpoint = os.getenv("MINIO_ENDPOINT", "http://localhost:9000")
+        self.endpoint = settings.MINIO_ENDPOINT
         if not self.endpoint.startswith("http"):
             self.endpoint = f"http://{self.endpoint}"
 
-        self.bucket = os.getenv("MINIO_BUCKET", "items")
+        self.bucket = settings.MINIO_BUCKET
         self.s3 = boto3.client(
             "s3",
             endpoint_url=self.endpoint,
-            aws_access_key_id=os.getenv("MINIO_ROOT_USER", "minioadmin"),
-            aws_secret_access_key=os.getenv("MINIO_ROOT_PASSWORD", "minioadmin"),
+            aws_access_key_id=settings.MINIO_ROOT_USER,
+            aws_secret_access_key=settings.MINIO_ROOT_PASSWORD,
             region_name="us-east-1"
         )
 

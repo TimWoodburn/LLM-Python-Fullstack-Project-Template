@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Networking
-> *Version: 1.1.0 | Last Updated: 2026-03-08*
+> *Version: 1.2.0 | Last Updated: 2026-03-08*
 
 # Container Networking & Service Discovery
 
@@ -25,7 +25,20 @@ graph LR
     API -->|http://minio:9000| Storage
 ```
 
-## 2. Docker Service Names
+## 2. The Execution Boundary (Host vs. Container)
+
+To maintain environment integrity, you must distinguish between your **Terminal** (Host) and the **Runtime** (Container).
+
+| Context | Purpose | Allowed Commands |
+| --- | --- | --- |
+| **Host Terminal** | Orchestration & Git | `make setup`, `docker compose up`, `git commit` |
+| **Microservice Container** | Runtime Logic | `app.main:app`, `logger.info()`, `Storage.save()` |
+| **Validation Container** | Quality & Testing | `ruff check`, `pytest`, `playwright test` |
+
+> [!IMPORTANT]
+> **NEVER** run `pip install`, `npm install`, or `pytest` directly on your host. This causes "Host Contamination" and breaks the template's portability.
+
+## 3. Docker Service Names
 Inside a `docker-compose` network, containers do not reach each other via `localhost`. Instead, they use the **Service Name** defined in `docker-compose.yml`.
 
 | Context | Address |
