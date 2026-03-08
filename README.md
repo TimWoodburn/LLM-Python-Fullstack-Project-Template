@@ -7,14 +7,41 @@ This repository serves as a starting template for new projects primarily generat
 
 > **Note to Engineer:** This template is a strict, generic baseline. Depending on the context of your specific implementation (e.g., a heavy FastAPI web service vs. a data processing cron job), you are expected to manually amend the dependencies, adjust the Docker configuration, and supply your own organizational adoption/HR policies to suit your project.
 
+## Quick Start (Docker-Only)
+
+No host installs are required beyond Docker.
+
+1. **Initialize Environment**
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Start the Stack**
+   ```bash
+   docker compose --profile dev up -d --build
+   ```
+   *Access the UI at http://localhost*
+
+3. **Run Quality Gate**
+   ```bash
+   docker compose --profile quality run --rm quality sh -c "ruff check . && mypy ."
+   ```
+
+4. **Run E2E Tests**
+   ```bash
+   docker compose --profile e2e run --rm playwright
+   ```
+
 ## What's Included
 
 ### 1. Governance (`docs/governance/`)
 * **`llm_preferences.md`**: Default architectural and testing preferences given to LLMs to ensure code conforms to enterprise standards (Containerized Testing, Async Management, Decoupled Logic). Includes contextual escape hatches for heavy web frameworks.
+* **`architecture.md`**: (Located in `docs/`) A high-level visual and textual overview of the system topology and deployment principles.
 
 ### 2. Standards (`docs/development/`)
 * **`coding_standards.md`**: Unforgiving complexity and readability limits for Python and TypeScript code.
 * **`frontend_code_quality.md`**: Guide for a strict TS/ESLint frontend tooling stack.
+* **`networking.md`**: Guide for container service discovery and the "Localhost Disjoint".
 * **`documentation_standards.md`**: Rules for structural documentation elements.
 * **`logging.md`**: Structured logging setup, `request_id` correlation, and agent-assisted debug commands.
 * **`quality_gate.md`**: Ten-check quality gate — lint, types, security, CVE, secrets, licences, and dual SBOM (CycloneDX + SPDX).

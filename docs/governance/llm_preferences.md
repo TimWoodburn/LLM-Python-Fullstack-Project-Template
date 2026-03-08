@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.1.0 | Last Updated: 2026-03-07*
+> *Version: 1.0.0 | Last Updated: 2026-03-08*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -20,6 +20,10 @@ Whenever you ask an LLM to generate new code, reference this document to ensure 
     *   Controllers/Routers may *only* call service-layer functions. They may not contain business logic.
     *   The Service layer may not import HTTP frameworks.
     *   Repositories/DAOs may not import business logic or controllers.
+*   **Frontend Component Architecture**: 
+    1. **Anti-God-Files**: Large "God" `.tsx` files are strictly prohibited. Components must retain a reasonable size and clear purpose.
+    2. **Separation of Concerns**: Strictly separate UI presentation from business logic/data fetching. Prefer smaller, composable components over monolithic layouts.
+    3. **Hooks for Logic**: Complex state or side-effect logic must be extracted into custom hooks rather than bloating the component body.
 
 ## 3. Asynchronous Task Management & Logging
 *   **Heavy Workloads**: Any operation requiring significant I/O, computation, or external API calls should be shifted to an asynchronous worker queue.
@@ -90,6 +94,8 @@ This template is a strict, generic baseline. If your implementation requires hea
 
 *   **Dependency Scope Collisions**: 
     If you add complex application dependencies to the runtime `requirements.txt` (like `fastapi` or `spacy`), you **must** ensure their sub-dependencies do not collide with the locked versions in `utilities/requirements-tester.txt` inside the Docker `tester` container. If the dependency graph becomes complex, strongly consider adopting a modern resolver like `uv` or `pip-tools` to create a unified lockfile, rather than blindly stacking `pip install` commands.
+*   **Environment Topology & Service Discovery**:
+    Do not assume services are reachable at `127.0.0.1`. In a containerized ecosystem, you **must** use Docker service names (e.g., `http://backend:8000`) for internal communication. See `docs/development/networking.md` for the topology map.
 *   **Mypy Strictness & Pydantic**: 
     The baseline Mypy configuration is exceptionally strict. If you introduce `Pydantic` (e.g., via FastAPI), Mypy will throw extensive errors (`Class cannot subclass "BaseModel"`). You **must** install `pydantic` in the tester environment and explicitly configure `[tool.pydantic-mypy]` and `[tool.mypy.plugins]` in a `pyproject.toml` file. Do not litter business logic with `# type: ignore` overrides simply to pass the gate.
 *   **Framework Primitives**: 

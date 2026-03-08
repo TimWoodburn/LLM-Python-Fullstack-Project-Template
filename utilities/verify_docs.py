@@ -50,7 +50,7 @@ def parse_anchors(file_path: Path) -> tuple[set[str], list[str]]:
 
         lines = content.splitlines()
 
-        seen_slugs = {}  # slug -> count
+        seen_slugs: dict[str, int] = {}  # slug -> count
         in_code_block = False
 
         for line in lines:

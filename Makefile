@@ -1,27 +1,21 @@
-.PHONY: help format lint typecheck test test-watch security audit
+.PHONY: setup up down test quality clean
 
-help: ## Show this help menu
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+setup:
+	@if [ ! -f .env ]; then cp .env.example .env && echo ".env created"; else echo ".env already exists"; fi
 
-format: ## Run Ruff formatter and auto-fix imports/style
-	ruff format .
-	ruff check --fix --select I .
+up:
+	docker compose --profile dev up --build -d
 
-lint: ## Run Ruff linter
-	ruff check .
+down:
+	docker compose --profile dev --profile test --profile e2e --profile quality down
 
-security: ## Run Bandit security scanner
-	bandit -r app/
+test:
+	docker compose --profile test run --rm tester
+	docker compose --profile dev run --rm frontend npm run test
 
-audit: ## Run Vulture for dead code and Radon for metrics
-	vulture app/
-	radon cc -a -s app/
+quality:
+	docker compose --profile quality run --rm quality
 
-typecheck: ## Run Mypy static type checker
-	mypy app/
-
-test: ## Run Pytest test suite with coverage
-	pytest
-
-test-watch: ## Run Pytest test suite in watch mode (requires pytest-watch)
-	ptw
+clean: down
+	docker system prune -f
+	docker volume prune -f

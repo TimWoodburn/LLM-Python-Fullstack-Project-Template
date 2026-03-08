@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Testing Strategy
-> *Version: 1.1.0 | Last Updated: 2026-03-07*
+> *Version: 1.0.0 | Last Updated: 2026-03-08*
 
 # Testing Strategy
 
@@ -7,7 +7,34 @@ This project employs a **containerized testing strategy** to ensure reliability,
 
 ## 1. Infrastructure: The `tester` Service
 
-We utilize a dedicated Docker service named `tester` defined in `docker-compose.yml`.
+We utilize dedicated Docker services for validation, isolated from the production runtime.
+
+```mermaid
+graph TD
+    subgraph "Codebase"
+        Src[Source Code\n./app]
+    end
+
+    subgraph "Validation Tier"
+        Quality[Quality Container\n(Ruff, Mypy)]
+        Tester[Tester Container\n(Pytest)]
+        E2E[E2E Container\n(Playwright)]
+    end
+
+    subgraph "Runtime Tier"
+        Backend[FastAPI Service]
+        Nginx[Nginx Proxy]
+    end
+
+    Src -->|Mount| Quality
+    Src -->|Mount| Tester
+    Src -->|Mount| E2E
+    
+    Tester -->|Unit/Int| Src
+    E2E -->|HTTP| Nginx
+    E2E -->|Health| Backend
+```
+
 *   **Base Image**: Builds from the core backend service environment.
 *   **Network**: Shares the default bridge network with other application services.
 *   **Volume**: Mounts the source directory for live code updates during test runs.

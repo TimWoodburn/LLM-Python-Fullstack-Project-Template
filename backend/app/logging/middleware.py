@@ -53,7 +53,7 @@ How request_id flows through the stack
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -68,7 +68,7 @@ log = get_logger(__name__)
 class RequestLoggingMiddleware(BaseHTTPMiddleware):  # type: ignore[misc]
     """Starlette/FastAPI middleware that wires request logging end-to-end."""
 
-    async def dispatch(self, request: Request, call_next: Callable[..., Response]) -> Response:
+    async def dispatch(self, request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:  # type: ignore[override]
         """Process a request: bind context, call handler, log completion.
 
         Args:
