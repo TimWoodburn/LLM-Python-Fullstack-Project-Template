@@ -1,5 +1,4 @@
 import logging
-from typing import Optional
 
 from app.core.config import settings
 
@@ -22,8 +21,6 @@ class URLTranslator:
 
         # Handle MinIO specifically
         internal_hostname = settings.MINIO_ENDPOINT.split(":")[0]
-        public_hostname = settings.MINIO_PUBLIC_ENDPOINT.split(":")[0]
-        public_port = settings.MINIO_PUBLIC_ENDPOINT.split(":")[1] if ":" in settings.MINIO_PUBLIC_ENDPOINT else "9000"
 
         if internal_hostname in internal_url:
             # Replace internal hostname/port with public ones

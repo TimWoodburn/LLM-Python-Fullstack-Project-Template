@@ -1,6 +1,6 @@
-import os
 import shutil
 from pathlib import Path
+
 
 def main():
     project_root = Path(__file__).parent.parent
