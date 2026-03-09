@@ -102,6 +102,8 @@ This template is a strict, generic baseline. If your implementation requires hea
     The baseline Mypy configuration is exceptionally strict. If you introduce `Pydantic` (e.g., via FastAPI), Mypy will throw extensive errors (`Class cannot subclass "BaseModel"`). You **must** install `pydantic` in the tester environment and explicitly configure `[tool.pydantic-mypy]` and `[tool.mypy.plugins]` in a `pyproject.toml` file. Do not litter business logic with `# type: ignore` overrides simply to pass the gate.
 *   **Framework Primitives**: 
     Do not assume the baseline template provides web-server primitives. If you build a web API that handles file uploads or forms, you must explicitly include standard libraries like `python-multipart` to the core requirements.
+*   **Native API Prefixing**: 
+    The Backend natively handles the `/api` prefix using a top-level `APIRouter`. When adding new routes or microservices, ensure they are nested under this router to maintain transparent proxying through Nginx.
 
 *   **Execution Boundary (Strict)**: 
     The Host Shell is strictly for container orchestration (`make`, `docker`). `make` serves as a lightweight, host-side proxy/shortcut that delegates all logic to Docker. Do not run language-specific runtimes (`python`, `npm`, `pip`, `pytest`) directly on the host. 

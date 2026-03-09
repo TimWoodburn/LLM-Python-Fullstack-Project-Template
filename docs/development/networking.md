@@ -53,12 +53,23 @@ If your backend needs to talk to a MinIO container named `minio` in your compose
 - **WRONG:** `endpoint_url="http://localhost:9000"`
 - **RIGHT:** `endpoint_url="http://minio:9000"`
 
-## 2. The Browser Proxy Trap
+## 4. Transparent Proxying (The Gateway Pattern)
+
+This template utilizes a **Transparent Proxy** strategy. 
+
+*   **Public Gateway**: Nginx listens on port 80 and passes all `/api` traffic directly to the backend without rewriting or stripping prefixes.
+*   **Backend Native Hosting**: The FastAPI backend natively includes an `/api` router. This ensures that a request like `http://localhost/api/health` looks exactly the same to the Backend as it does to the Browser.
+
+This approach is **Robust** because it eliminates brittle Nginx rewrite rules and ensures that service discovery behavior is identical across all environments (Dev, Test, E2E).
+
+---
+
+## 5. The Browser Proxy Trap
 If you are using a Frontend (React/Vue) or a Proxy (Nginx), remember:
 - **Server-side calls** (e.g., Python `requests`) use **Service Names** (`http://backend`).
 - **Client-side calls** (e.g., Browser `fetch`) use **Published Ports** (`http://localhost:8000`) or the Public Proxy URL.
 
-## 3. Environment Variable Pattern
+## 6. Environment Variable Pattern
 Always use environment variables for service URLs to allow seamless transition between local, Docker, and Production environments.
 
 ```python

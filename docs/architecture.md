@@ -23,7 +23,6 @@ graph TD
     User -->|HTTP/S| Nginx
     Nginx -->|Proxy /| Frontend
     Nginx -->|Proxy /api| Backend
-    Nginx -->|Proxy /health| Backend
     Backend -->|S3 API| MinIO
 ```
 
@@ -31,7 +30,7 @@ graph TD
 
 ### A. Nginx Reverse Proxy
 Acts as the unified entry point for all traffic. It handles:
-- **Routing**: Directing `/api/*` to the backend and all other traffic to the frontend.
+- **Routing**: Directing `/api/*` to the backend. This is a **Transparent Proxy**; the backend natively handles the `/api` prefix, ensuring consistency between internal and external service discovery.
 - **Security**: Centralizing SSL termination (if configured) and hiding internal port complexity.
 - **Static Assets**: Serving the bundled frontend in production mode.
 
