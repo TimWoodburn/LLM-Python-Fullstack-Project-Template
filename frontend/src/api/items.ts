@@ -23,7 +23,7 @@ export const fetchHealth = async (): Promise<boolean> => {
 
 export const fetchItems = async (): Promise<Item[]> => {
     try {
-        const res = await fetch(getUrl("/api/v1/items"));
+        const res = await fetch(getUrl("/v1/items"));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         return data.items || [];
@@ -35,7 +35,7 @@ export const fetchItems = async (): Promise<Item[]> => {
 
 export const createItem = async (name: string, description: string): Promise<Item | null> => {
     try {
-        const res = await fetch(getUrl("/api/v1/items"), {
+        const res = await fetch(getUrl("/v1/items"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, description }),
@@ -50,7 +50,7 @@ export const createItem = async (name: string, description: string): Promise<Ite
 
 export const deleteItem = async (id: string): Promise<boolean> => {
     try {
-        const res = await fetch(getUrl(`/api/v1/items/${id}`), {
+        const res = await fetch(getUrl(`/v1/items/${id}`), {
             method: "DELETE",
         });
         return res.ok;

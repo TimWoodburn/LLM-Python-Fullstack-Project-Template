@@ -19,7 +19,7 @@ Artefacts are written to `./quality-output/` on the host. The directory is creat
 
 ---
 
-## 2. The Ten Checks
+## 2. The Eleven Checks
 
 | # | Check | Tool | Artefact |
 |---|---|---|---|

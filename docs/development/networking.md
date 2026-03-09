@@ -41,11 +41,12 @@ To maintain environment integrity, you must distinguish between your **Terminal*
 ## 3. Docker Service Names
 Inside a `docker-compose` network, containers do not reach each other via `localhost`. Instead, they use the **Service Name** defined in `docker-compose.yml`.
 
-| Context | Address |
-| --- | --- |
-| **Inside a Container** | `http://backend:8000` |
-| **From your Host Machine** | `http://localhost:8000` |
-| **From a Browser (Client-side)** | `http://localhost:8000` |
+| Context | Address | Default Port |
+| --- | --- | --- |
+| **Internal (Container-to-Container)** | `http://backend:8000` | 8000 / 9000 |
+| **External (Host-to-Container - Dev)** | `http://localhost:8000` | 8000 / 9000 |
+| **External (Host-to-Container - Test)** | `http://localhost:8100` | 8100 / 9100 |
+| **External (Host-to-Container - E2E)** | `http://localhost:8200` | 8200 / 9200 |
 
 ### Example: Backend calling MinIO
 If your backend needs to talk to a MinIO container named `minio` in your compose file:
@@ -93,7 +94,20 @@ PUBLIC_URL=192.168.1.50
 MINIO_PUBLIC_ENDPOINT=192.168.1.50:9000
 ```
 
-The application logic must prioritize these **Public Endpoints** when generating links meant for the browser, while continuing to use **Docker Service Names** for backend-to-backend API calls.
+The application logic must prioritize these **Public Endpoints** when generating links meant for the browser.
+
+### The Implementation: `URLTranslator`
+To simplify this, use the `URLTranslator` utility provided in the backend core:
+
+```python
+from app.core import url_translator
+
+# Inside an API endpoint or service:
+internal_url = "http://minio:9000/bucket/item.json"
+public_url = url_translator.to_public(internal_url) # Returns http://localhost:9000/...
+```
+
+This utility ensures that Docker service names are used for backend-to-backend calls, while browser-compatible hostnames are used for client-facing links.
 
 ---
 [Back to Development Index](README.md) | [Back to Documentation Index](../../README.md)

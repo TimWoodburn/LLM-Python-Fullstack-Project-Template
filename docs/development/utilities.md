@@ -45,5 +45,22 @@ python utilities/verify_docs.py
 The verification script is permissive regarding duplicate headers (e.g., multiple `#### Example` headers are allowed). However, ensure each header is contextually clear.
 
 
+---
+
+## 3. Reset Project (`reset_project.py`)
+
+This utility forcefully clears the project's orchestration state. It removes Python caches (`__pycache__`), build artifacts (`dist`, `.mypy_cache`), and provides instructions for clearing Docker volumes.
+
+### Usage
+Run from the project root via the `toolkit` container:
+```bash
+make reset
+```
+OR
+```bash
+docker compose --profile toolkit run --rm toolkit python utilities/reset_project.py
+```
+
+---
 
 [Back to Development](README.md) | [Back to Documentation Index](../../README.md)

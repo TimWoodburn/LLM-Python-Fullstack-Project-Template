@@ -4,7 +4,7 @@ from app.models.item import Item, ItemCreate, ItemList
 from app.services.item_service import ItemService
 from app.storage.minio_client import MinioClient
 
-router = APIRouter(prefix="/api/v1/items", tags=["items"])
+router = APIRouter(prefix="/v1/items", tags=["items"])
 
 def get_item_service() -> ItemService:
     return ItemService(storage=MinioClient())

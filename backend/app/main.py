@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import items
@@ -21,12 +21,15 @@ app.add_middleware(
 
 app.add_middleware(RequestLoggingMiddleware)
 
-app.include_router(items.router)
+api_router = APIRouter(prefix="/api")
+api_router.include_router(items.router)
 
-@app.get("/health")
+@api_router.get("/health")
 def health_check() -> dict[str, str]:
     storage_ok = MinioClient().check_health()
     return {
         "status": "ok",
         "storage": "ok" if storage_ok else "error"
     }
+
+app.include_router(api_router)

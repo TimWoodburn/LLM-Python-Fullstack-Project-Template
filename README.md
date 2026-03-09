@@ -7,9 +7,9 @@ This repository serves as a starting template for new projects primarily generat
 
 > **Note to Engineer:** This template is a strict, generic baseline. Depending on the context of your specific implementation (e.g., a heavy FastAPI web service vs. a data processing cron job), you are expected to manually amend the dependencies, adjust the Docker configuration, and supply your own organizational adoption/HR policies to suit your project.
 
-## Quick Start (Docker-Only)
+## Quick Start (Pure Zero-Host)
 
-No host installs are required beyond Docker.
+This template achieves **100% Host Isolation**. You do not need Python, Node, or Pip installed on your machine. **Docker is the only requirement.**
 
 1. **Initialize Environment**
    ```bash
