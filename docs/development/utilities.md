@@ -1,9 +1,9 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Utilities
-> *Version: 1.4.0 | Last Updated: 2026-03-09*
+> *Version: 1.5.0 | Last Updated: 2026-03-09*
 
 # Utility Scripts
 
-The `utilities/` directory contains helper scripts for maintaining the codebase, validating documentation, and verifying metrics.
+The `utilities/` directory contains helper scripts for maintaining the codebase, validating documentation, and verifying metrics. For initialization, use the **[Appliance-Grade Setup Scripts](../README.md#quick-start-appliance-grade)**.
 
 ## 1. Add Version Tags (`add_version_tags.py`)
 

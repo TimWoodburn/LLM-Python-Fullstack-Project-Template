@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Networking
-> *Version: 1.4.0 | Last Updated: 2026-03-09*
+> *Version: 1.5.0 | Last Updated: 2026-03-09*
 
 # Container Networking & Service Discovery
 
@@ -61,6 +61,9 @@ This template utilizes a **Transparent Proxy** strategy.
 *   **Backend Native Hosting**: The FastAPI backend natively includes an `/api` router. This ensures that a request like `http://localhost/api/health` looks exactly the same to the Backend as it does to the Browser.
 
 This approach is **Robust** because it eliminates brittle Nginx rewrite rules and ensures that service discovery behavior is identical across all environments (Dev, Test, E2E).
+
+> [!TIP]
+> **Lifespan Fail-Fast**: The Backend includes a `lifespan` startup check that verifies critical environment variables are loaded. If the service is misconfigured, it will refuse to start, preventing silent 404s or runtime connection errors.
 
 ---
 

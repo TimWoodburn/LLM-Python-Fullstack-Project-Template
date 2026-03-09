@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../README.md) > Architecture Overview
-> *Version: 1.4.0 | Last Updated: 2026-03-09*
+> *Version: 1.5.0 | Last Updated: 2026-03-09*
 
 # System Architecture
 

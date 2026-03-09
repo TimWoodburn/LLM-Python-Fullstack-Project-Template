@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.4.0 | Last Updated: 2026-03-09*
+> *Version: 1.5.0 | Last Updated: 2026-03-09*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -117,8 +117,10 @@ This template is a strict, generic baseline. If your implementation requires hea
     1. **ESM Interface Imports (CRITICAL)**: In TypeScript/Vite, you **must** use `import type { ... }` when importing interfaces or types. Using standard imports for types causes runtime `SyntaxError` in ESM-only environments.
     2. **Vite Stale Cache**: In volume-mounted container environments, Vite's cache can become stale after major type changes. If you encounter inexplicable `SyntaxError` or stale code behavior, instruct the user to run `npm run dev -- --force` or restart the container.
     3. **The URL Trap (Split-Horizon)**: When generating public links (e.g., S3/MinIO Presigned URLs), do not use internal service names (e.g., `http://minio:9000`). These break in the browser. You **must** utilize the `URLTranslator` utility (`app.core.url_translator`) to automatically resolve `MINIO_ENDPOINT` to `MINIO_PUBLIC_ENDPOINT` before returning links to the client.
-    4. **Async Traceability**: When shifting work to a background task (e.g., `FastAPI.BackgroundTasks`), always pass the `X-Request-ID` into the worker. Log the completion event with the same ID to maintain a unified trace from the frontend to the async result.
     4. **Async Testing**: Use `pytest.mark.asyncio` for all asynchronous backend tests. The template includes `pytest-asyncio` in the `test` extras by default.
+
+    5. **Fail-Fast Lifespan (v1.5.0)**: Use FastAPI `lifespan` events to validate critical configuration and connectivity *before* the application starts accepting traffic. This prevents "Partial Boot" scenarios where the API is up but downstream dependencies (MinIO, DB) are unreachable or misconfigured.
+    6. **Orchestration Entrypoints (v1.5.0)**: Favor the cross-platform `setup.sh` and `setup.ps1` scripts for initialization. These scripts ensure that even the bootstrap logic is executed within a Docker container, maintaining a strict "Zero-Host" requirement even for setup.
 
 ---
 
