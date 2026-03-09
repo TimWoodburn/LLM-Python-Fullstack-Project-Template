@@ -10,6 +10,19 @@ def main():
     print(f"   Bootstrapping Project: {project_name}")
     print("==========================================")
     
+    # Environmental checks
+    env_file = project_root / ".env"
+    env_example = project_root / ".env.example"
+    
+    if not env_file.exists() and env_example.exists():
+        try:
+            content = env_example.read_text(encoding="utf-8")
+            env_file.write_text(content, encoding="utf-8")
+            print("  ✅ Created: .env (from .env.example)")
+            print("  [IMPORTANT] Please review .env for any environment-specific overrides.")
+        except Exception as e:
+            print(f"  ❌ Failed to create .env: {e}")
+
     # Files to process for placeholder replacement
     files_to_process = [
         project_root / "README.md",
@@ -37,11 +50,15 @@ def main():
         except Exception as e:
             print(f"  ❌ Error processing {file_path}: {e}")
             
-    if count > 0:
+    if count > 0 or not env_file.exists():
         print("------------------------------------------")
-        print(f"Successfully initialized {count} files.")
+        if count > 0:
+            print(f"Successfully initialized {count} files.")
+        if not env_file.exists():
+            print("⚠️ WARNING: No .env found and no .env.example to copy from.")
     else:
-        print("No placeholders found. Project already initialized.")
+        print("------------------------------------------")
+        print("Project is initialized and .env is present.")
 
 if __name__ == "__main__":
     main()

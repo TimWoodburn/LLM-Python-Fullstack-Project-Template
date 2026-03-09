@@ -1,4 +1,7 @@
-from fastapi import FastAPI, APIRouter
+import os
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import items
@@ -9,7 +12,26 @@ from app.storage.minio_client import MinioClient
 # Configure structlog early
 configure_logging()
 
-app = FastAPI(title="LLM-Python-Fullstack-Project-Template API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup: Fail-fast if critical env vars are missing
+    critical_vars = ["MINIO_ENDPOINT", "MINIO_ROOT_USER", "MINIO_ROOT_PASSWORD"]
+    missing = [v for v in critical_vars if not os.getenv(v)]
+    if missing:
+        raise RuntimeError(f"Missing critical environment variables: {', '.join(missing)}")
+    
+    # Optional: Verify storage connectivity
+    storage_ok = MinioClient().check_health()
+    if not storage_ok:
+        print("⚠️ WARNING: Storage connectivity failed during startup verification.")
+    
+    yield
+    # Shutdown: Clean up if needed
+
+app = FastAPI(
+    title="LLM-Python-Fullstack-Project-Template API",
+    lifespan=lifespan
+)
 
 app.add_middleware(
     CORSMiddleware,

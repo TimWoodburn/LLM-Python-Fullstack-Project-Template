@@ -155,3 +155,11 @@ services:
     volumes:
       - .:/app
     working_dir: /app
+
+  setup:
+    image: python:3.10-slim-bullseye
+    profiles: ["toolkit"]
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["python", "utilities/bootstrap.py"]
