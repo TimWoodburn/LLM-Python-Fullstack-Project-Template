@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.3.0 | Last Updated: 2026-03-08*
+> *Version: 1.4.0 | Last Updated: 2026-03-09*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -104,6 +104,8 @@ This template is a strict, generic baseline. If your implementation requires hea
 
 *   **Execution Boundary (Strict)**: 
     The Host Shell is exclusively for container orchestration (`make`, `docker`). Do not run language-specific runtimes (`python`, `npm`, `pip`, `pytest`) directly on the host. All code execution and validation must occur within the appropriate Docker profile (`quality`, `tester`, `e2e`).
+*   **Zero-Host Setup**: Use `make setup` (delegate to `docker run`) OR `docker compose --profile toolkit run --rm setup`. NEVER run `pip install` on the host to initialize this project.
+*   **Port Harmony**: Parallel profiles (dev/test/e2e) are supported via shifted ports (80xx, 81xx, 82xx).
 
 *   **Config Maturity**: 
     Do not use ad-hoc `os.getenv` checks spread across the codebase. Use a centralized Pydantic `BaseSettings` class (e.g., `app/core/config.py`) to validate and type-cast environment variables at startup.

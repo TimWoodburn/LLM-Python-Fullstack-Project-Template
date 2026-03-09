@@ -3,7 +3,7 @@ import json
 import boto3
 from botocore.exceptions import ClientError
 
-from app.core.config import settings
+from app.core import settings, url_translator
 from app.logging import get_logger
 from app.models.item import Item
 
@@ -23,6 +23,25 @@ class MinioClient:
             aws_secret_access_key=settings.MINIO_ROOT_PASSWORD,
             region_name="us-east-1"
         )
+
+    def get_presigned_url(self, item_id: str, expires_in: int = 3600) -> str:
+        """
+        Generates a presigned URL for an item and translates it to a public-facing URL
+        that is accessible from the browser.
+        """
+        key = f"items/{item_id}.json"
+        try:
+            internal_url = self.s3.generate_presigned_url(
+                "get_object",
+                Params={"Bucket": self.bucket, "Key": key},
+                ExpiresIn=expires_in
+            )
+            # Translate 'minio:9000' -> 'localhost:9000' (or whatever is in MINIO_PUBLIC_ENDPOINT)
+            public_url = url_translator.to_public(internal_url)
+            return public_url
+        except ClientError as e:
+            log.error("minio_presigned_url_failed", error=str(e), key=key)
+            raise
 
     def check_health(self) -> bool:
         try:

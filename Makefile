@@ -1,18 +1,22 @@
 .PHONY: setup up down test quality clean
 
-setup: ## Initialize environment (run this when .env.example changes)
-	@python utilities/bootstrap.py
+setup: ## Initialize environment (Zero-Host)
+	@docker run --rm -v .:/app python:3.10-slim python /app/utilities/bootstrap.py
 	@if [ ! -f .env ]; then \
 		cp .env.example .env && echo "✅ .env created from .env.example"; \
 	else \
 		echo "⚠️  .env already exists. Manually ensure it matches .env.example to avoid networking traps."; \
 	fi
 
+reset: ## Force-clear project state (containers & volumes)
+	docker compose --profile toolkit run --rm toolkit python utilities/reset_project.py
+	docker compose --profile dev --profile test --profile e2e --profile quality --profile toolkit down --volumes --remove-orphans
+
 up:
 	docker compose --profile dev up --build -d
 
 down:
-	docker compose --profile dev --profile test --profile e2e --profile quality down
+	docker compose --profile dev --profile test --profile e2e --profile quality --profile toolkit down
 
 test:
 	docker compose --profile test run --rm tester

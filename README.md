@@ -1,4 +1,4 @@
-# ${REPO_NAME}
+# app
 
  A ready-to-clone, `docker compose up`-deployable fullstack template that proves every layer of the stack is wired together and testable from day one. Delete the demo domain and replace it with your own.
 

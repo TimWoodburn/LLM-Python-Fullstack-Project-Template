@@ -1,6 +1,6 @@
 [project]
 name = "LLM-Python-Fullstack-Project-Template"
-version = "1.3.0"
+version = "1.4.0"
 description = "A ready-to-clone, `docker compose up`-deployable fullstack template that proves every layer of the stack is wired together and testable from day one."
 dependencies = [
     "structlog>=24.0",

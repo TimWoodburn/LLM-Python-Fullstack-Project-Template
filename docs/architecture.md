@@ -1,9 +1,9 @@
 [LLM-Python-Fullstack-Project-Template](../README.md) > Architecture Overview
-> *Version: 1.3.0 | Last Updated: 2026-03-08*
+> *Version: 1.4.0 | Last Updated: 2026-03-09*
 
 # System Architecture
 
-This document describes the high-level architecture of the ${REPO_NAME} template. It follows a container-first, decoupled approach to ensure maximum maintainability and AI-readiness.
+This document describes the high-level architecture of the app template. It follows a container-first, decoupled approach to ensure maximum maintainability and AI-readiness.
 
 ## 1. System Context Diagram
 

@@ -298,7 +298,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
 
     print("==========================================")
-    print("   ${REPO_NAME} Documentation Verifier")
+    print("   app Documentation Verifier")
     print("==========================================")
 
     all_docs = list(DOCS_DIR.rglob("*.md"))
