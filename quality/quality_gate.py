@@ -100,7 +100,13 @@ def main() -> None:  # noqa: C901
     # ── B. Mypy ──────────────────────────────────────────────────────────────────
     separator("B. Type Check (mypy)")
     # Path is relative to the mount /app. In this template, source is in backend/app.
-    res_mypy = run_cmd_capture(["mypy", "backend/app", "--ignore-missing-imports", "--cache-dir=/tmp/.mypy_cache"], cwd="/app")
+    mypy_cmd = [
+        "mypy",
+        "backend/app",
+        "--ignore-missing-imports",
+        "--cache-dir=/tmp/.mypy_cache",
+    ]
+    res_mypy = run_cmd_capture(mypy_cmd, cwd="/app")
     combined_mypy = res_mypy.stdout + res_mypy.stderr
     with open(f"{OUTPUT_DIR}/mypy_report.txt", "w", encoding="utf-8") as f:
         f.write(combined_mypy)

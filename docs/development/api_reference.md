@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > API Reference
-> *Version: 1.6.1 | Last Updated: 2026-03-10*
+> *Version: 1.6.2 | Last Updated: 2026-03-10*
 
 # API Reference
 

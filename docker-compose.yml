@@ -144,8 +144,8 @@ services:
   # ── Quality Gate ────────────────────────────────────────────────────────────
   quality:
     build:
-      context: .
-      dockerfile: quality/Dockerfile
+      context: ./quality
+      dockerfile: Dockerfile
     profiles: ["quality"]
     volumes:
       - .:/app

@@ -17,7 +17,7 @@ RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
     | sh -s -- -b /usr/local/bin ${SYFT_VERSION}
 
 # ── Python quality tools ───────────────────────────────────────────────────────
-COPY quality/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
     pip install --no-cache-dir -r requirements.txt
 
