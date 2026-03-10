@@ -1,4 +1,40 @@
+import socket
 from pathlib import Path
+
+
+def check_host_ports(env_file):
+    """Checks if ports defined in .env are already in use on the host."""
+    if not env_file.exists():
+        return
+
+    print("  🔍 Checking host ports for conflicts...")
+    port_vars = ["NGINX_PORT", "BACKEND_PORT", "MINIO_PORT"]
+    conflicts = []
+
+    try:
+        content = env_file.read_text(encoding="utf-8")
+        for line in content.splitlines():
+            if "=" in line:
+                key, val = line.split("=", 1)
+                if key.strip() in port_vars:
+                    try:
+                        port = int(val.strip())
+                        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                            s.settimeout(0.1)
+                            if s.connect_ex(("127.0.0.1", port)) == 0:
+                                conflicts.append((key.strip(), port))
+                    except (ValueError, socket.error):
+                        continue
+    except Exception:
+        pass
+
+    if conflicts:
+        print("  [NETWORK CONFLICT] The following ports are already in use on your host:")
+        for key, port in conflicts:
+            print(f"    - {key}: {port}")
+        print("  ⚠️  Orchestration may fail. Consider shifting these in your .env file.")
+    else:
+        print("  ✅ No port conflicts detected.")
 
 
 def main():
@@ -20,6 +56,9 @@ def main():
             env_file.write_text(content, encoding="utf-8")
             print("  ✅ Created: .env (from .env.example)")
             print("  [IMPORTANT] Please review .env for any environment-specific overrides.")
+            
+            # Run port check after potential creation
+            check_host_ports(env_file)
         except Exception as e:
             print(f"  ❌ Failed to create .env: {e}")
 
@@ -59,6 +98,9 @@ def main():
     else:
         print("------------------------------------------")
         print("Project is initialized and .env is present.")
+    
+    # Final port check
+    check_host_ports(env_file)
 
 if __name__ == "__main__":
     main()

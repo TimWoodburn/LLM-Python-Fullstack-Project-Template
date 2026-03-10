@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Networking
-> *Version: 1.5.0 | Last Updated: 2026-03-09*
+> *Version: 1.6.0 | Last Updated: 2026-03-10*
 
 # Container Networking & Service Discovery
 

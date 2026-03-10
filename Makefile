@@ -1,12 +1,7 @@
 .PHONY: setup up down test quality clean
 
 setup: ## Initialize environment (Zero-Host)
-	@docker run --rm -v .:/app python:3.10-slim python /app/utilities/bootstrap.py
-	@if [ ! -f .env ]; then \
-		cp .env.example .env && echo "✅ .env created from .env.example"; \
-	else \
-		echo "⚠️  .env already exists. Manually ensure it matches .env.example to avoid networking traps."; \
-	fi
+	docker compose --profile toolkit run --rm setup
 
 reset: ## Force-clear project state (containers & volumes)
 	docker compose --profile toolkit run --rm toolkit python utilities/reset_project.py
