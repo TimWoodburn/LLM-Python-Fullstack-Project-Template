@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Testing Strategy
-> *Version: 1.6.0 | Last Updated: 2026-03-10*
+> *Version: 1.6.1 | Last Updated: 2026-03-10*
 
 # Testing Strategy
 
@@ -78,6 +78,12 @@ The backend test suite covers the following critical pillars:
 ### E. Frontend / End-to-End (Playwright)
 *   **Goal**: Validate the full browser-to-backend user journey.
 *   **Checks**: UI state, form submissions, DOM interactions, API mocking vs. live integration.
+
+#### E.1 Container Performance & Windows/WSL
+Running Playwright inside a Linux container mounted to a Windows or Mac host incurs significant file-system overhead (I/O latency). To prevent "Ghost Failures" or flaky timeouts:
+1.  **Strict Worker Limit**: Always use `workers: 1` in the `playwright.config.ts` for containerized runs to prevent race conditions on volume-mounted assets.
+2.  **Increased Timeouts**: Use a minimum `timeout: 30000` (30s) for assertions and global navigation.
+3.  **Wait Conditions**: Favor `waitUntil: 'networkidle'` to ensure assets are fully loaded across the Docker bridge before interaction.
 
 ## 4. Best Practices & Conventions
 

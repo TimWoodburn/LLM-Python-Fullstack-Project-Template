@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Development](README.md) > Networking
-> *Version: 1.6.0 | Last Updated: 2026-03-10*
+> *Version: 1.6.1 | Last Updated: 2026-03-10*
 
 # Container Networking & Service Discovery
 
@@ -61,6 +61,13 @@ This template utilizes a **Transparent Proxy** strategy.
 *   **Backend Native Hosting**: The FastAPI backend natively includes an `/api` router. This ensures that a request like `http://localhost/api/health` looks exactly the same to the Backend as it does to the Browser.
 
 This approach is **Robust** because it eliminates brittle Nginx rewrite rules and ensures that service discovery behavior is identical across all environments (Dev, Test, E2E).
+
+### 4.1. The "Doubled Prefix" Trap (Hazard)
+While robust, the Transparent Proxy pattern introduces a common configuration error: **Redundant Path Segments**.
+
+If your Nginx config proxies `/api` and your Backend `APIRouter` also defines a prefix of `/api`, the actual endpoint will become `http://localhost/api/api/v1/...`.
+*   **The Symptom**: Browser calls to `/api/health` return 404, while calls to `/api/api/health` return 200.
+*   **The Fix**: Ensure your `APIRouter` in the backend is the **only** place defining software versioning/domain prefixes, while Nginx handles the **Gateway** prefix.
 
 > [!TIP]
 > **Lifespan Fail-Fast**: The Backend includes a `lifespan` startup check that verifies critical environment variables are loaded. If the service is misconfigured, it will refuse to start, preventing silent 404s or runtime connection errors.

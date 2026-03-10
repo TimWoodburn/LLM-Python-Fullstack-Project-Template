@@ -12,34 +12,21 @@ This repository serves as a starting template for new projects primarily generat
 This template achieves **100% Host Isolation**. You do not need Python, Node, or Pip installed on your machine. **Docker is the only requirement.**
 
 **1. Initialize the project:**
+The setup scripts automatically initialize the `.env` from `.env.example`, perform placeholder replacement, and run a **Pre-Flight Port Check** on your host.
 - **Windows:** `.\setup.ps1`
 - **Linux/Mac:** `./setup.sh`
-- **Manual:** `make setup`
+- **Manual (Host Proxy):** `make setup`
 
 **2. Start the stack:**
-`docker compose --profile dev up -d`
+Once initialized, launch the development environment:
+```bash
+docker compose --profile dev up -d
+```
+*Access the UI at http://localhost*
 
-1. **Initialize Environment**
-   ```bash
-   make setup
-   ```
-   *Note: If you have an existing `.env`, ensure it is synced with `.env.example` to avoid breaking the networking proxy.*
-
-2. **Start the Stack**
-   ```bash
-   docker compose --profile dev up -d --build
-   ```
-   *Access the UI at http://localhost*
-
-3. **Run Quality Gate**
-   ```bash
-   docker compose --profile quality run --rm quality sh -c "ruff check . && mypy ."
-   ```
-
-4. **Run E2E Tests**
-   ```bash
-   docker compose --profile e2e run --rm playwright
-   ```
+**3. Run Verification Suite:**
+- **Quality Gate:** `docker compose --profile quality run --rm quality`
+- **E2E Tests:** `docker compose --profile e2e up --abort-on-container-exit`
 
 ## What's Included
 

@@ -1,5 +1,5 @@
 [LLM-Python-Fullstack-Project-Template](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.6.0 | Last Updated: 2026-03-10*
+> *Version: 1.6.1 | Last Updated: 2026-03-10*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -121,6 +121,9 @@ This template is a strict, generic baseline. If your implementation requires hea
 
     5. **Fail-Fast Lifespan (v1.5.0)**: Use FastAPI `lifespan` events to validate critical configuration and connectivity *before* the application starts accepting traffic. This prevents "Partial Boot" scenarios where the API is up but downstream dependencies (MinIO, DB) are unreachable or misconfigured.
     6. **Orchestration Entrypoints (v1.5.0)**: Favor the cross-platform `setup.sh` and `setup.ps1` scripts for initialization. These scripts ensure that even the bootstrap logic is executed within a Docker container, maintaining a strict "Zero-Host" requirement even for setup.
+
+    7. **.env Sync Proactivity (v1.6.1)**: When generating code that requires new environment variables, you **must** explicitly instruct the user to update their local `.env` and sync it with `.env.example`. Do not assume the setup script will automatically merge keys into an existing file.
+    8. **Path Nesting Avoidance (v1.6.1)**: Be vigilant about double-prefixing. If the system uses a Transparent Proxy at `/api`, ensure sub-routers do not redundantly re-prefix their routes (e.g., avoid `APIRouter(prefix="/api/v1")` if the gateway already routes to that service via `/api`).
 
 ---
 
